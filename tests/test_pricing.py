@@ -81,3 +81,8 @@ def test_order_total_with_free_shipping():
 def test_negative_subtotal_in_shipping_raises_value_error():
     with pytest.raises(ValueError):
         shipping_fee(-1, False, False)
+
+
+
+def test_premium_below_threshold_with_coupon():
+    assert discount_rate(5000, True, True) == 10
